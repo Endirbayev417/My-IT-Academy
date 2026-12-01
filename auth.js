@@ -22,7 +22,7 @@
       registrationTitle: "Jańa akkaunt jaratıw", registrationDescription: "MY IT ACADEMY platformasında dizimnen ótiń.",
       email: "Email mánzili", password: "Parol (keminde 8 belgi)", confirm: "Paroldı tastıyıqlaw",
       login: "Kiriw", register: "Dizimnen ótiw", noAccount: "Akkauntıńız joq pa?", haveAccount: "Akkauntıńız bar ma?",
-      registerLink: "Dizimnen ótiw", loginLink: "Kiriw", back: "Bas betke qaytıw", home: "Bas bet",
+      registerLink: "Dizimnen ótiw", loginLink: "Kiriw",
       invalidEmail: "Email mánzilin durıs kirgiziń.", shortPassword: "Parol keminde 8 belgiden ibarat bolıwı kerek.", mismatch: "Parollar sáykes emes.",
       missingConfig: "Supabase sazlawı tabılmadı. supabase-config.js faylın tekseriń.",
       noLibrary: "Supabase kitapxanası júklenbedi. Internet baylanısın tekseriń.",
@@ -36,7 +36,7 @@
       registrationTitle: "Создать аккаунт", registrationDescription: "Зарегистрируйтесь в MY IT ACADEMY.",
       email: "Электронная почта", password: "Пароль (минимум 8 символов)", confirm: "Повторите пароль",
       login: "Войти", register: "Зарегистрироваться", noAccount: "Нет аккаунта?", haveAccount: "Уже есть аккаунт?",
-      registerLink: "Создать аккаунт", loginLink: "Войти", back: "Вернуться на главную", home: "На главную",
+      registerLink: "Создать аккаунт", loginLink: "Войти",
       invalidEmail: "Укажи корректный адрес электронной почты.", shortPassword: "Пароль должен содержать не менее 8 символов.", mismatch: "Пароли не совпадают.",
       missingConfig: "Не найдены настройки Supabase. Проверь файл supabase-config.js.",
       noLibrary: "Не загрузилась библиотека Supabase. Проверь подключение к интернету.",
@@ -50,7 +50,7 @@
       registrationTitle: "Akkaunt yaratish", registrationDescription: "MY IT ACADEMY platformasida ro‘yxatdan o‘ting.",
       email: "Elektron pochta", password: "Parol (kamida 8 ta belgi)", confirm: "Parolni takrorlang",
       login: "Kirish", register: "Ro‘yxatdan o‘tish", noAccount: "Akkauntingiz yo‘qmi?", haveAccount: "Akkauntingiz bormi?",
-      registerLink: "Ro‘yxatdan o‘tish", loginLink: "Kirish", back: "Bosh sahifaga qaytish", home: "Bosh sahifa",
+      registerLink: "Ro‘yxatdan o‘tish", loginLink: "Kirish",
       invalidEmail: "To‘g‘ri email manzilini kiriting.", shortPassword: "Parol kamida 8 ta belgidan iborat bo‘lishi kerak.", mismatch: "Parollar mos kelmayapti.",
       missingConfig: "Supabase sozlamalari topilmadi. supabase-config.js faylini tekshiring.",
       noLibrary: "Supabase kutubxonasi yuklanmadi. Internet aloqasini tekshiring.",
@@ -64,7 +64,7 @@
       registrationTitle: "Create an account", registrationDescription: "Register for the MY IT ACADEMY platform.",
       email: "Email address", password: "Password (at least 8 characters)", confirm: "Confirm password",
       login: "Sign in", register: "Create account", noAccount: "Don't have an account?", haveAccount: "Already have an account?",
-      registerLink: "Register", loginLink: "Sign in", back: "Back to home", home: "Home",
+      registerLink: "Register", loginLink: "Sign in",
       invalidEmail: "Please enter a valid email address.", shortPassword: "Password must contain at least 8 characters.", mismatch: "Passwords do not match.",
       missingConfig: "Supabase configuration was not found. Check supabase-config.js.",
       noLibrary: "The Supabase library did not load. Check your internet connection.",
@@ -85,8 +85,6 @@
   document.getElementById("switchBefore").textContent = isRegistration ? t.haveAccount : t.noAccount;
   document.getElementById("switchLink").textContent = isRegistration ? t.loginLink : t.registerLink;
   document.getElementById("switchLink").href = isRegistration ? "./login.html" : "./registration.html";
-  document.getElementById("backLink").textContent = t.back;
-  document.getElementById("headerHome").textContent = `← ${t.home}`;
   if (isRegistration) document.getElementById("confirmLabel").textContent = t.confirm;
 
   function showMessage(message, type = "info") {

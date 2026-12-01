@@ -387,15 +387,33 @@ function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{c
 function resetProg(){if(!confirm(t("confirmReset")))return;S={st:{},sc:{},time:0,last:null,qs:{},day:{}};save();render();toast(t("resetDone"))}
 function resetSet(){ST=Object.assign({},DEF);saveSet();applySet();chrome();render();renderPanel();toast(t("setDone"))}
 const SB_URL=window.MIA_SUPABASE_CONFIG?.url||"",SB_KEY=window.MIA_SUPABASE_CONFIG?.publishableKey||"";let sb=null,user=null,tm;
+function redirectToAuth(){window.location.replace("./registration.html")}
 function push(){if(!sb||!user)return;clearTimeout(tm);tm=setTimeout(()=>sb.from("progress").upsert({user_id:user.id,data:S,updated_at:new Date().toISOString()}),1500)}
 async function pull(){const {data}=await sb.from("progress").select("data").eq("user_id",user.id).maybeSingle();if(data&&data.data&&Object.keys(data.data).length){Object.assign(S,data.data);S.day=S.day||{}}else push();try{localStorage.setItem("mia",JSON.stringify(S))}catch(e){}}
-async function initSB(){if(!SB_URL||!SB_KEY){render();return}try{await new Promise((r,j)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";s.onload=r;s.onerror=j;document.head.appendChild(s)});sb=supabase.createClient(SB_URL,SB_KEY);const {data}=await sb.auth.getSession();if(data.session){user=data.session.user;try{await pull()}catch(e){console.warn("Supabase progress could not be loaded:",e)}}render()}catch(e){console.error("Supabase initialization failed:",e);render()}}
+async function initSB(){
+  if(!SB_URL||!SB_KEY){redirectToAuth();return}
+  try{
+    await new Promise((r,j)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";s.onload=r;s.onerror=j;document.head.appendChild(s)});
+    sb=supabase.createClient(SB_URL,SB_KEY);
+    sb.auth.onAuthStateChange((_ev,session)=>{
+      if(!session){user=null;redirectToAuth()}
+    });
+    const {data}=await sb.auth.getSession();
+    if(!data.session){redirectToAuth();return}
+    user=data.session.user;
+    try{await pull()}catch(e){console.warn("Supabase progress could not be loaded:",e)}
+    render();
+  }catch(e){
+    console.error("Supabase initialization failed:",e);
+    redirectToAuth();
+  }
+}
 function acct(){
 if(!SB_URL||!SB_KEY)app.innerHTML=`<div class="card">${t("nologin")}</div>`;
 else if(!sb)app.innerHTML=`<div class="card">${t("loading")}</div>`;
 else if(user)app.innerHTML=`<div class="card"><span class="fbk g">${I.ok}${esc(user.email)}</span><br><br><button onclick="logout()">${t("logout")}</button></div>`;
-else app.innerHTML=`<div class="card"><h3>${t("signin")}</h3><div class="row"><button class="p" onclick="location.href='login.html'">${t("login")}</button><button onclick="location.href='registration.html'">${t("signup")}</button></div></div>`
+else redirectToAuth();
 }
-async function logout(){await sb.auth.signOut();user=null;go("home")}
-applySet();chrome();initSB();render();
+async function logout(){if(sb)await sb.auth.signOut();user=null;redirectToAuth()}
+applySet();chrome();initSB();
 </script></body></html>
