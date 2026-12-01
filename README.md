@@ -23,9 +23,18 @@
 
 ## Login (Supabase) sazlaw
 1. supabase.com'da project jarat, SQL Editor'de `supabase.sql` di Run et
-2. `index.html` basındaǵı `SB_URL` hám `SB_KEY` ǵa Project URL hám **anon** key di jaz
-3. `service_role` key di hesh qashan repository'ge qoyma
+2. `supabase-config.js` ishindegi `url` hám `publishableKey` mánislerine Project URL hám **publishable/anon public** key di jaz
+3. `service_role` yamasa `secret` key di hesh qashan repository'ge qoyma
 
 ## Licenziya
 MIT — `LICENSE` faylına qara.
 # My-IT-Academy
+
+## Jańa login hám registration betleri
+- `login.html` — akkauntqa kiriw.
+- `registration.html` — jańa akkaunt jaratıw.
+- `auth.js` — eki bettiń Supabase autentifikatsiyası.
+- `supabase-config.js` — Project URL hám publishable/anon key.
+- `supabase.sql` — progress kestesi hám RLS qaǵıydaları (kerek bolsa SQL Editor'de islet).
+
+Tolıq sazlaw boyınsha qollanba: `AUTH_SETUP_RU.md`.
