@@ -23,18 +23,19 @@
 
 ## Login (Supabase) sazlaw
 1. supabase.com'da project jarat, SQL Editor'de `supabase.sql` di Run et
-2. `supabase-config.js` ishindegi `url` hám `publishableKey` mánislerine Project URL hám **publishable/anon public** key di jaz
-3. `service_role` yamasa `secret` key di hesh qashan repository'ge qoyma
+2. `index.html` basındaǵı `SB_URL` hám `SB_KEY` ǵa Project URL hám **anon** key di jaz
+3. `service_role` key di hesh qashan repository'ge qoyma
 
 ## Licenziya
 MIT — `LICENSE` faylına qara.
-# My-IT-Academy
 
-## Jańa login hám registration betleri
-- `login.html` — akkauntqa kiriw.
-- `registration.html` — jańa akkaunt jaratıw.
-- `auth.js` — eki bettiń Supabase autentifikatsiyası.
-- `supabase-config.js` — Project URL hám publishable/anon key.
-- `supabase.sql` — progress kestesi hám RLS qaǵıydaları (kerek bolsa SQL Editor'de islet).
+## Premium: ustazǵa soraw
+- Oqıwshı Premium bolsa, hár sabaqta ustazǵa soraw jaza aladı, juwap sol sabaqta kórinedi.
+- Siz (admin) 👤 betinde «Ustaz paneli» arqalı sorawlarǵa juwap beresiz hám oqıwshıǵa Premium beresiz.
+- Sazlaw: `supabase.sql` ishinde `SENIN_EMAILIN@gmail.com` di óz emailińizge ózgertip Run etiń; `index.html` basında `ADMIN_EMAIL` hám `PREMIUM_CONTACT` di toltırıń.
+- Supabase → Authentication → Email: «Confirm email» di qosıń (admin email jalǵan dizimnen ótpesin dep).
 
-Tolıq sazlaw boyınsha qollanba: `AUTH_SETUP_RU.md`.
+## Qosımsha
+- **Ay imtihanı**: Sabaqlar bette hár ay janında 📝 túyme, sol aydaǵı sorawlardan 10 tosınnan.
+- Test juwap variantları hár ret aralastırıladı.
+- `sw.js` arqalı sayt internetsiz de ashıladı (aldın bir ret kirgen bolsańız).
