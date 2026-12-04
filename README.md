@@ -39,3 +39,13 @@ MIT — `LICENSE` faylına qara.
 - **Ay imtihanı**: Sabaqlar bette hár ay janında 📝 túyme, sol aydaǵı sorawlardan 10 tosınnan.
 - Test juwap variantları hár ret aralastırıladı.
 - `sw.js` arqalı sayt internetsiz de ashıladı (aldın bir ret kirgen bolsańız).
+
+## Kiriw ekranı: logo animatsiyası hám Google / Apple / Facebook login
+- Sayt ashılǵanda `assets/intro.mp4` logo animatsiyası oynaydı, soń login ekranı shıǵadı (Google, Apple, Facebook, Email). Kirgennen keyin sabaqlar ashıladı.
+- Login ushın aldın Supabase di sazlań (joqarıdaǵı «Login (Supabase) sazlaw»). Soń: **Authentication → Providers**:
+  - **Google** (biypul): Google Cloud Console da OAuth client jaratıń, Client ID hám Secret di Supabase ge kiritiń. Redirect URI: `https://<proyekt>.supabase.co/auth/v1/callback`.
+  - **Apple** (iCloud / Apple ID): Apple Developer Program kerek (pullı, shama menen jılına 99 dollar). Services ID hám key jaratıp, Supabase ge kiritiń.
+  - **Facebook**: developers.facebook.com da app jaratıp, App ID hám Secret di kiritiń, Facebook Login di qosıń.
+  - **Authentication → URL Configuration**: Site URL ǵa sayttıń mánzilin (GitHub Pages) jazıń hám Redirect URLs ke de qosıń.
+- «Claude menen kiriw» qosılmadı: meniń biliwimshe, úshinshi tárep saytlar ushın Claude OAuth login joq.
+- `index.html` basında `REQUIRE_LOGIN=true` bolsa, login joq adam kire almaydı. Sınap kóriw ushın `false` etiń.
